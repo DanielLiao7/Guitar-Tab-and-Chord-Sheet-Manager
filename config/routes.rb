@@ -1,7 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :sheets
-  resources :songs
+  
+  resources :songs do
+    resources :sheets, shallow: true
+  end
+
   resources :genres
   resources :artists
   resources :users

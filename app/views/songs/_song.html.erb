@@ -6,17 +6,17 @@
 
   <div>
     <strong>User:</strong>
-    <%= song.user_id %>
+    <%= User.find(song.user_id).username %>
   </div>
 
   <div>
     <strong>Artist:</strong>
-    <%= song.artist_id %>
+    <%= Artist.find(song.artist_id).name %>
   </div>
 
   <div>
     <strong>Genre:</strong>
-    <%= song.genre_id %>
+    <%= Genre.find(song.genre_id).name %>
   </div>
 
   <div>

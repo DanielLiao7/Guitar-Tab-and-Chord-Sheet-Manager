@@ -1,5 +1,6 @@
 class SheetsController < ApplicationController
   before_action :set_sheet, only: %i[ show edit update destroy ]
+  before_action :set_song, :only => [ :index, :new, :create ]
 
   # GET /sheets or /sheets.json
   def index
@@ -22,6 +23,7 @@ class SheetsController < ApplicationController
   # POST /sheets or /sheets.json
   def create
     @sheet = Sheet.new(sheet_params)
+    @sheet.song = @song
 
     respond_to do |format|
       if @sheet.save
@@ -58,6 +60,11 @@ class SheetsController < ApplicationController
   end
 
   private
+
+    def set_song
+      @song = Song.find(params[:song_id])
+    end
+
     # Use callbacks to share common setup or constraints between actions.
     def set_sheet
       @sheet = Sheet.find(params.expect(:id))
@@ -65,6 +72,6 @@ class SheetsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def sheet_params
-      params.expect(sheet: [ :song_id, :capo, :tuning, :key, :time_signature, :bpm, :notes, :content ])
+      params.expect(sheet: [ :capo, :tuning, :key, :time_signature, :bpm, :notes, :content ])
     end
 end

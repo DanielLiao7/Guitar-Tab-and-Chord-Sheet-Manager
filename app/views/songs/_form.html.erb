@@ -17,18 +17,13 @@
   </div>
 
   <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
-  </div>
-
-  <div>
     <%= form.label :artist_id, style: "display: block" %>
-    <%= form.text_field :artist_id %>
+    <%= form.collection_select :artist_id, Artist.order(:name), :id, :name %>
   </div>
 
   <div>
     <%= form.label :genre_id, style: "display: block" %>
-    <%= form.text_field :genre_id %>
+    <%= form.collection_select :genre_id, Genre.order(:name), :id, :name %>
   </div>
 
   <div>
@@ -38,12 +33,12 @@
 
   <div>
     <%= form.label :time_signature, style: "display: block" %>
-    <%= form.text_field :time_signature %>
+    <%= form.text_field :time_signature, :value => '4/4' %>
   </div>
 
   <div>
     <%= form.label :bpm, style: "display: block" %>
-    <%= form.number_field :bpm %>
+    <%= form.number_field :bpm, :value => '120' %>
   </div>
 
   <div>

@@ -1,11 +1,11 @@
 <% content_for :title, "New sheet" %>
 
-<h1>New sheet</h1>
+<h1><%= @song.title %> - New sheet</h1>
 
 <%= render "form", sheet: @sheet %>
 
 <br>
 
 <div>
-  <%= link_to "Back to sheets", sheets_path %>
+  <%= link_to "Back to sheets", song_sheets_path(@song) %>
 </div>

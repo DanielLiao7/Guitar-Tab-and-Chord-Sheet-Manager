@@ -1,6 +1,6 @@
 <% content_for :title, "Editing sheet" %>
 
-<h1>Editing sheet</h1>
+<h1><%= @sheet.song.title %> - Editing sheet</h1>
 
 <%= render "form", sheet: @sheet %>
 

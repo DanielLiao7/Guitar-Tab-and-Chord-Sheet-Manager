@@ -22,6 +22,7 @@ class SongsController < ApplicationController
   # POST /songs or /songs.json
   def create
     @song = Song.new(song_params)
+    @song.user = current_user
 
     respond_to do |format|
       if @song.save
@@ -65,6 +66,6 @@ class SongsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def song_params
-      params.expect(song: [ :title, :user_id, :artist_id, :genre_id, :key, :time_signature, :bpm ])
+      params.expect(song: [ :title, :artist_id, :genre_id, :key, :time_signature, :bpm ])
     end
 end
