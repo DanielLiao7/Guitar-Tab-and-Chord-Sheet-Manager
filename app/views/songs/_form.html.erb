@@ -22,8 +22,16 @@
   </div>
 
   <div>
+    <%= link_to "New Artist", new_artist_path %>
+  </div>
+
+  <div>
     <%= form.label :genre_id, style: "display: block" %>
     <%= form.collection_select :genre_id, Genre.order(:name), :id, :name %>
+  </div>
+
+  <div>
+    <%= link_to "New Genre", new_genre_path %>
   </div>
 
   <div>
@@ -31,15 +39,28 @@
     <%= form.text_field :key %>
   </div>
 
-  <div>
-    <%= form.label :time_signature, style: "display: block" %>
-    <%= form.text_field :time_signature, :value => '4/4' %>
-  </div>
+  <% if song.persisted? %>
+    <div>
+      <%= form.label :time_signature, style: "display: block" %>
+      <%= form.text_field :time_signature %>
+    </div>
 
-  <div>
-    <%= form.label :bpm, style: "display: block" %>
-    <%= form.number_field :bpm, :value => '120' %>
-  </div>
+    <div>
+      <%= form.label :bpm, style: "display: block" %>
+      <%= form.number_field :bpm %>
+    </div>
+  <% else %>
+    <div>
+      <%= form.label :time_signature, style: "display: block" %>
+      <%= form.text_field :time_signature, :value => '4/4' %>
+    </div>
+
+    <div>
+      <%= form.label :bpm, style: "display: block" %>
+      <%= form.number_field :bpm, :value => '120' %>
+    </div>
+  <% end %>
+
 
   <div>
     <%= form.submit %>

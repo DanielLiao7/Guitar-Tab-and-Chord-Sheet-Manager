@@ -1,0 +1,12 @@
+<% content_for :title, "Editing sheet type" %>
+
+<h1>Editing sheet type</h1>
+
+<%= render "form", sheet_type: @sheet_type %>
+
+<br>
+
+<div>
+  <%= link_to "Show this sheet type", @sheet_type %> |
+  <%= link_to "Back to sheet types", sheet_types_path %>
+</div>

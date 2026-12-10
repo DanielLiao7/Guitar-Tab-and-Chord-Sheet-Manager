@@ -5,12 +5,26 @@
 <h1>Songs</h1>
 
 <div id="songs">
-  <% @songs.each do |song| %>
-    <%= render song %>
-    <p>
-      <%= link_to "Show this song", song %>
-    </p>
-  <% end %>
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Artist</th>
+        <th scope="col">Genre</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @songs.each do |song| %>
+        <% if song.user == current_user %>
+          <tr>
+            <td><%= link_to song.title, song %></td>
+            <td><%= song.artist.name %></td>
+            <td><%= song.genre.name %></td>
+          </tr>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
 </div>
 
 <%= link_to "New song", new_song_path %>

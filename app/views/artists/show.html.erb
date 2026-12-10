@@ -3,6 +3,9 @@
 <%= render @artist %>
 
 <div>
+  <%= link_to "Back to songs", songs_path %>
+</div>
+<div> 
   <%= link_to "Edit this artist", edit_artist_path(@artist) %> |
   <%= link_to "Back to artists", artists_path %>
 

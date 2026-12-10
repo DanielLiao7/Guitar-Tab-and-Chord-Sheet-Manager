@@ -1,0 +1,22 @@
+<%= form_with(model: sheet_type) do |form| %>
+  <% if sheet_type.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(sheet_type.errors.count, "error") %> prohibited this sheet_type from being saved:</h2>
+
+      <ul>
+        <% sheet_type.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :type, style: "display: block" %>
+    <%= form.text_field :type %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

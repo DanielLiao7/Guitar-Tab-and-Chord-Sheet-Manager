@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_182517) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_021105) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -51,6 +51,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_182517) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "sheet_types", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "sheets", force: :cascade do |t|
     t.integer "song_id", null: false
     t.string "capo"
@@ -62,6 +68,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_182517) do
     t.text "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "sheet_type_id", null: false
+    t.string "name"
+    t.index ["sheet_type_id"], name: "index_sheets_on_sheet_type_id"
     t.index ["song_id"], name: "index_sheets_on_song_id"
   end
 
@@ -95,6 +104,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_182517) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "sheets", "sheet_types"
   add_foreign_key "sheets", "songs"
   add_foreign_key "songs", "artists"
   add_foreign_key "songs", "genres"

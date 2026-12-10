@@ -1,7 +1,17 @@
 <div id="<%= dom_id sheet %>">
   <div>
+    <strong>Name:</strong>
+    <%= sheet.name %>
+  </div>
+
+  <div>
+    <strong>Type:</strong>
+    <%= sheet.sheet_type.name %>
+  </div>
+
+  <div>
     <strong>Song:</strong>
-    <%= sheet.song_id %>
+    <%= sheet.song.title %>
   </div>
 
   <div>

@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Sheet types" %>
+
+<h1>Sheet types</h1>
+
+<div id="sheet_types">
+  <% @sheet_types.each do |sheet_type| %>
+    <%= render sheet_type %>
+    <p>
+      <%= link_to "Show this sheet type", sheet_type %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New sheet type", new_sheet_type_path %>

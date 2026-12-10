@@ -12,6 +12,20 @@
   <% end %>
 
   <div>
+    <%= form.label :name, style: "display: block" %>
+    <% if !sheet.persisted? %>
+      <%= form.text_field :name, value: @song.title + " - Sheet " + (@song.sheets.count + 1).to_s  %>
+    <% else %>
+      <%= form.text_field :name %>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :sheet_type_id, style: "display: block" %>
+    <%= form.collection_select :sheet_type_id, SheetType.order(:name), :id, :name %>
+  </div>
+
+  <div>
     <%= form.label :capo, style: "display: block" %>
     <%= form.text_field :capo %>
   </div>
@@ -23,17 +37,29 @@
 
   <div>
     <%= form.label :key, style: "display: block" %>
-    <%= form.text_field :key %>
+    <% if !sheet.persisted? %>
+      <%= form.text_field :key, value: @song.key %>
+    <% else %>
+      <%= form.text_field :key %>
+    <% end %>
   </div>
 
   <div>
     <%= form.label :time_signature, style: "display: block" %>
-    <%= form.text_field :time_signature, value: '4/4' %>
+    <% if !sheet.persisted? %>
+      <%= form.text_field :time_signature, value: @song.time_signature %>
+    <% else %>
+      <%= form.text_field :time_signature %>
+    <% end %>
   </div>
 
   <div>
     <%= form.label :bpm, style: "display: block" %>
-    <%= form.number_field :bpm, value: '120' %>
+    <% if !sheet.persisted? %>
+      <%= form.number_field :bpm, value: @song.bpm %>
+    <% else %>
+      <%= form.number_field :bpm %>
+    <% end %>
   </div>
 
   <div>

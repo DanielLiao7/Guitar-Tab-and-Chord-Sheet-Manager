@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @sheet_type %>
+
+<div>
+  <%= link_to "Edit this sheet type", edit_sheet_type_path(@sheet_type) %> |
+  <%= link_to "Back to sheet types", sheet_types_path %>
+
+  <%= button_to "Destroy this sheet type", @sheet_type, method: :delete %>
+</div>

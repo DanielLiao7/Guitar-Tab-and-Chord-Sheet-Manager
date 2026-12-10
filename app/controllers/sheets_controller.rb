@@ -72,6 +72,6 @@ class SheetsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def sheet_params
-      params.expect(sheet: [ :capo, :tuning, :key, :time_signature, :bpm, :notes, :content ])
+      params.expect(sheet: [ :name, :sheet_type_id, :capo, :tuning, :key, :time_signature, :bpm, :notes, :content ])
     end
 end

@@ -14,3 +14,13 @@ User.create(
   :email => "test1@test.local",
   :password => "Pass1234"
 )
+
+
+SheetType.create(
+  :name => "Chords"
+)
+
+
+SheetType.create(
+  :name => "Tabs"
+)
