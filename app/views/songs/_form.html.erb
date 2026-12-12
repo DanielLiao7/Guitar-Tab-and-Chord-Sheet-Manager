@@ -18,7 +18,7 @@
 
   <div>
     <%= form.label :artist_id, style: "display: block" %>
-    <%= form.text_field :artist_name, class: "form-control", list: "datalistOptionsArtist", id: "artistDataList", placeholder: "Type to search" %>
+    <%= form.text_field :artist_name, class: "form-control", list: "datalistOptionsArtist", id: "artistDataList", placeholder: "Type to search", autocomplete: "off" %>
     <datalist id="datalistOptionsArtist">
       <% Artist.all.each do |artist| %>
         <option value="<%= artist.name %>">
@@ -30,7 +30,7 @@
 
   <div>
     <%= form.label :genre_id, style: "display: block" %>
-    <%= form.text_field :genre_name, class: "form-control", list: "datalistOptionsGenre", id: "genreDataList", placeholder: "Type to search" %>
+    <%= form.text_field :genre_name, class: "form-control", list: "datalistOptionsGenre", id: "genreDataList", placeholder: "Type to search", autocomplete: "off" %>
     <datalist id="datalistOptionsGenre">
       <% Genre.all.each do |genre| %>
         <option value="<%= genre.name %>">

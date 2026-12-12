@@ -12,11 +12,11 @@ class Song < ApplicationRecord
   before_validation :get_genre_from_name
 
   def artist_name
-    @artist_name || nil
+    @artist_name || self.artist.name
   end
 
   def genre_name
-    @genre_name || nil
+    @genre_name || self.genre.name
   end
 
   def get_artist_from_name
