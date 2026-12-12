@@ -4,7 +4,7 @@ class SheetsController < ApplicationController
 
   # GET /sheets or /sheets.json
   def index
-    @sheets = Sheet.all
+    @sheets = @song.sheets
   end
 
   # GET /sheets/1 or /sheets/1.json

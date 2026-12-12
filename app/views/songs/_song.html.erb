@@ -1,4 +1,6 @@
 <div id="<%= dom_id song %>">
+
+
   <div>
     <strong>Title:</strong>
     <%= song.title %>
@@ -34,12 +36,5 @@
     <%= song.bpm %>
   </div>
 
-  <br></br>
-
-  <div>
-    <h2>Sheets</h2>
-    <%= render song.sheets %>
-    <%= link_to "New sheet", new_song_sheet_path(song) %>
-  </div>
 
 </div>

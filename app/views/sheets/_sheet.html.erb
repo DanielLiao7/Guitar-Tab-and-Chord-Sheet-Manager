@@ -1,52 +1,14 @@
 <div id="<%= dom_id sheet %>">
-  <div>
-    <strong>Name:</strong>
-    <%= sheet.name %>
-  </div>
 
-  <div>
-    <strong>Type:</strong>
-    <%= sheet.sheet_type.name %>
-  </div>
 
-  <div>
-    <strong>Song:</strong>
-    <%= sheet.song.title %>
-  </div>
-
-  <div>
-    <strong>Capo:</strong>
-    <%= sheet.capo %>
-  </div>
-
-  <div>
-    <strong>Tuning:</strong>
-    <%= sheet.tuning %>
-  </div>
-
-  <div>
-    <strong>Key:</strong>
-    <%= sheet.key %>
-  </div>
-
-  <div>
-    <strong>Time signature:</strong>
-    <%= sheet.time_signature %>
-  </div>
-
-  <div>
-    <strong>Bpm:</strong>
-    <%= sheet.bpm %>
-  </div>
-
-  <div>
-    <strong>Notes:</strong>
-    <%= sheet.notes %>
-  </div>
-
-  <div>
-    <strong>Content:</strong>
-    <%= sheet.content %>
+  <div class="col">
+    <div class="card">
+      <div class="card-header"><%= sheet.sheet_type.name %></div>
+      <div class="card-body">
+        <h5 class="card-title"><%= link_to sheet.name, sheet %></h5>
+        <p class="card-text"><%= sheet.notes %></p>
+      </div>
+    </div>
   </div>
 
 </div>

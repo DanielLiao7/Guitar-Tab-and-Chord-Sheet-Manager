@@ -1,10 +1,19 @@
 <p style="color: green"><%= notice %></p>
 
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Songs</a></li>
+    <li class="breadcrumb-item"><a href="/songs/<%= @sheet.song.id %>"><%= @sheet.song.title %></a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= @sheet.name %></li>
+  </ol>
+</nav>
+
 <%= render @sheet %>
 
 <div>
   <%= link_to "Edit this sheet", edit_sheet_path(@sheet) %> |
-  <%= link_to "Back to sheets", song_sheets_path(@sheet.song) %>
+  <%= link_to "Back to song", @sheet.song %>
 
   <%= button_to "Destroy this sheet", @sheet, method: :delete %>
 </div>
