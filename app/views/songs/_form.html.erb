@@ -18,21 +18,27 @@
 
   <div>
     <%= form.label :artist_id, style: "display: block" %>
-    <%= form.collection_select :artist_id, Artist.order(:name), :id, :name %>
+    <%= form.text_field :artist_name, class: "form-control", list: "datalistOptionsArtist", id: "artistDataList", placeholder: "Type to search" %>
+    <datalist id="datalistOptionsArtist">
+      <% Artist.all.each do |artist| %>
+        <option value="<%= artist.name %>">
+      <% end %>
+    </datalist>
   </div>
 
-  <div>
-    <%= link_to "New Artist", new_artist_path %>
-  </div>
+  <div class="form-text" id="basic-addon4">Artists that do not already exist will be created.</div>
 
   <div>
     <%= form.label :genre_id, style: "display: block" %>
-    <%= form.collection_select :genre_id, Genre.order(:name), :id, :name %>
+    <%= form.text_field :genre_name, class: "form-control", list: "datalistOptionsGenre", id: "genreDataList", placeholder: "Type to search" %>
+    <datalist id="datalistOptionsGenre">
+      <% Genre.all.each do |genre| %>
+        <option value="<%= genre.name %>">
+      <% end %>
+    </datalist>
   </div>
 
-  <div>
-    <%= link_to "New Genre", new_genre_path %>
-  </div>
+  <div class="form-text" id="basic-addon4">Genres that do not already exist will be created.</div>
 
   <div>
     <%= form.label :key, style: "display: block" %>

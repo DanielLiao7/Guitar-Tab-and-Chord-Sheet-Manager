@@ -66,6 +66,6 @@ class SongsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def song_params
-      params.expect(song: [ :title, :artist_id, :genre_id, :key, :time_signature, :bpm ])
+      params.expect(song: [ :title, :artist_name, :genre_name, :key, :time_signature, :bpm ])
     end
 end

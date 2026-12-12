@@ -5,18 +5,18 @@
   </div>
 
   <div>
-    <strong>User:</strong>
+    <strong>Added By:</strong>
     <%= User.find(song.user_id).username %>
   </div>
 
   <div>
     <strong>Artist:</strong>
-    <%= Artist.find(song.artist_id).name %>
+    <%= link_to song.artist.name, song.artist %>
   </div>
 
   <div>
     <strong>Genre:</strong>
-    <%= Genre.find(song.genre_id).name %>
+    <%= link_to song.genre.name, song.genre %>
   </div>
 
   <div>
