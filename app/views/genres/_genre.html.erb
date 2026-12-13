@@ -1,7 +1,31 @@
-<div id="<%= dom_id genre %>">
-  <div>
-    <strong>Name:</strong>
-    <%= genre.name %>
+<% if genre.errors.any? %>
+  <div style="color: red">
+    <h2><%= pluralize(genre.errors.count, "error") %> prohibited this genre from being saved:</h2>
+
+    <ul>
+      <% genre.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="show-header", id="<%= dom_id genre %>">
+  <div class="row gx-5 justify-content-between">
+    <div class="col-auto me-auto">
+      <h1><%= genre.name %></h1>
+    </div>
+    <div class="col-auto">
+      <div class="dropdown form-actions">
+        <%= button_tag :type => "button", :class => "btn btn-secondary dropdown-toggle", :data => { :bs_toggle => "dropdown" }, :aria => { :expanded => "false" } do %>
+          <i class="bi bi-gear"></i>
+        <% end %> 
+        <ul class="dropdown-menu">
+          <li><%= link_to "Edit", edit_genre_path(genre), class: "dropdown-item" %></li>
+          <li><%= button_to "Delete", genre_path(genre), method: :delete, class: "dropdown-item", data: { turbo_confirm: "Are you sure? You can only delete a genre if it has no related songs. "} %></li>
+        </ul>
+      </div>
+    </div>
   </div>
 
 </div>

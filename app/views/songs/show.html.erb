@@ -9,24 +9,27 @@
 
 <%= render @song %>
 
-<h2 style="margin-top: 1.5rem;">Sheets</h2>
 
-<div id="sheets">
-  <div class="row g2 gy-2">
-    <% @song.sheets.each do |sheet| %>
-      <div class="col-auto">
-        <div class="card">
-          <div class="card-header"><%= sheet.sheet_type.name %></div>
-          <div class="card-body">
-            <h5 class="card-title"><%= link_to sheet.name, sheet %></h5>
-            <p class="card-text"><%= sheet.notes %></p>
+<h2>Sheets</h2>
+
+<div class="show-content">
+  <div id="sheets">
+    <div class="row g2 gy-2">
+      <% @song.sheets.each do |sheet| %>
+        <div class="col-auto">
+          <div class="card">
+            <div class="card-header"><%= sheet.sheet_type.name %></div>
+            <div class="card-body">
+              <h5 class="card-title"><%= link_to sheet.name, sheet, class: "simple-link" %></h5>
+              <p class="card-text"><%= sheet.notes %></p>
+            </div>
           </div>
         </div>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
   </div>
 </div>
 
-<div style="margin-top: 1.5rem;">
+<div >
   <%= link_to "Add sheet", new_song_sheet_path(@song), class: "btn btn-primary" %>
 </div>

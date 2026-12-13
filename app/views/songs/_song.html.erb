@@ -1,8 +1,20 @@
-<div class="form-container", id="<%= dom_id song %>">
+<% if song.errors.any? %>
+  <div style="color: red">
+    <h2><%= pluralize(song.errors.count, "error") %> prohibited this song from being deleted:</h2>
+
+    <ul>
+      <% song.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="show-header", id="<%= dom_id song %>">
 
   <div class="row gx-5 justify-content-between">
     <div class="col-auto me-auto">
-      <h1><%= song.title %> by <%= link_to song.artist.name, song.artist, class: "text-body-secondary" %></h1>
+      <h1><%= song.title %> by <%= link_to song.artist.name, song.artist, class: "simple-link" %></h1>
     </div>
     <div class="col-auto">
       <div class="dropdown form-actions">
@@ -10,31 +22,33 @@
           <i class="bi bi-gear"></i>
         <% end %> 
         <ul class="dropdown-menu">
-          <li><%= link_to "Edit", edit_song_path(@song), class: "dropdown-item" %></li>
-          <li><%= button_to "Delete", song_path(@song), method: :delete, class: "dropdown-item", data: { turbo_confirm: "Are you sure? Deleting this will delete all related sheets. "} %></li>
+          <li><%= link_to "Edit", edit_song_path(song), class: "dropdown-item" %></li>
+          <li><%= button_to "Delete", song_path(song), method: :delete, class: "dropdown-item", data: { turbo_confirm: "Are you sure? You can only delete a song if it has no related sheets. "} %></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="row">
-    <div class = "col">
-      <p>Added By <%= User.find(song.user_id).username %></p>
+  <div style="margin-left: 0.5rem; margin-top: 0.5rem">
+    <div class="row">
+      <div class = "col">
+        <p><strong>Added by</strong> <%= link_to song.user.username, song.user, class: "simple-link"  %></p>
+      </div>
     </div>
-  </div>
-  <div class="row">
-    <div class = "col">
-      <p>Genre: <%= link_to song.genre.name, song.genre %></p>
+    <div class="row">
+      <div class = "col">
+        <p><strong>Genre:</strong> <%= link_to song.genre.name, song.genre, class: "simple-link" %></p>
+      </div>
     </div>
-  </div>
-  <div class="row">
-    <div class = "col-auto">
-      <p>Key: <%= song.key %></p>
-    </div>
-    <div class = "col-auto">
-      <p>Time Signature: <%= song.time_signature %></p>
-    </div>
-    <div class = "col-auto">
-      <p>BPM: <%= song.bpm %></p>
+    <div class="row">
+      <div class = "col-auto">
+        <p><strong>Key:</strong> <%= song.key %></p>
+      </div>
+      <div class = "col-auto">
+        <p><strong>Time Signature:</strong> <%= song.time_signature %></p>
+      </div>
+      <div class = "col-auto">
+        <p><strong>BPM:</strong> <%= song.bpm %></p>
+      </div>
     </div>
   </div>
 

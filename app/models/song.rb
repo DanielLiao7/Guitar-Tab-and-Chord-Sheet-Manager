@@ -3,7 +3,7 @@ class Song < ApplicationRecord
   belongs_to :artist
   belongs_to :genre
 
-  has_many :sheets, dependent: :destroy
+  has_many :sheets, dependent: :restrict_with_error
 
   attr_accessor :artist_name
   attr_accessor :genre_name

@@ -49,11 +49,14 @@ class GenresController < ApplicationController
 
   # DELETE /genres/1 or /genres/1.json
   def destroy
-    @genre.destroy!
-
     respond_to do |format|
-      format.html { redirect_to genres_path, notice: "Genre was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      if @genre.destroy
+        format.html { redirect_to genres_path, notice: "Genre was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      else
+        format.html { render :show, alert: "Genre could not be deleted.", status: :unprocessable_content }
+        format.json { render json: @genre.errors, status: :unprocessable_content }
+      end
     end
   end
 

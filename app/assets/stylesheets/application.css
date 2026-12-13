@@ -22,14 +22,24 @@ main {
   }
 }
 
-.form-container {
+.show-header {
   max-width: 40rem;
   border: 1px solid darkgray;
-  padding: 1rem 2rem;
+  padding: 2rem 2rem;
   border-radius: 1rem;
+  margin-bottom: 1rem;
 }
-.form-actions {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+.show-content {
+  max-width: 70rem;
+  border: 1px solid darkgray;
+  padding: 2rem 2rem;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
 }
+/*
+.simple-link {
+  text-decoration: none;
+  color: gray;
+  font-weight: 600;
+}
+*/

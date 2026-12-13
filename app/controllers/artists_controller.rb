@@ -49,11 +49,14 @@ class ArtistsController < ApplicationController
 
   # DELETE /artists/1 or /artists/1.json
   def destroy
-    @artist.destroy!
-
     respond_to do |format|
-      format.html { redirect_to artists_path, notice: "Artist was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      if @artist.destroy
+        format.html { redirect_to artists_path, notice: "Artist was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      else
+        format.html { render :show, alert: "Artist could not be deleted.", status: :unprocessable_content }
+        format.json { render json: @artist.errors, status: :unprocessable_content }
+      end
     end
   end
 

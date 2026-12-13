@@ -11,64 +11,66 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
-  </div>
-
-  <div>
-    <%= form.label :artist_id, style: "display: block" %>
-    <%= form.text_field :artist_name, class: "form-control", list: "datalistOptionsArtist", id: "artistDataList", placeholder: "Type to search", autocomplete: "off" %>
-    <datalist id="datalistOptionsArtist">
-      <% Artist.all.each do |artist| %>
-        <option value="<%= artist.name %>">
-      <% end %>
-    </datalist>
-  </div>
-
-  <div class="form-text" id="basic-addon4">Artists that do not already exist will be created.</div>
-
-  <div>
-    <%= form.label :genre_id, style: "display: block" %>
-    <%= form.text_field :genre_name, class: "form-control", list: "datalistOptionsGenre", id: "genreDataList", placeholder: "Type to search", autocomplete: "off" %>
-    <datalist id="datalistOptionsGenre">
-      <% Genre.all.each do |genre| %>
-        <option value="<%= genre.name %>">
-      <% end %>
-    </datalist>
-  </div>
-
-  <div class="form-text" id="basic-addon4">Genres that do not already exist will be created.</div>
-
-  <div>
-    <%= form.label :key, style: "display: block" %>
-    <%= form.text_field :key %>
-  </div>
-
-  <% if song.persisted? %>
+  <div class="show-header">
     <div>
-      <%= form.label :time_signature, style: "display: block" %>
-      <%= form.text_field :time_signature %>
+      <%= form.label :title, style: "display: block" %>
+      <%= form.text_field :title, class: "form-control" %>
     </div>
 
     <div>
-      <%= form.label :bpm, style: "display: block" %>
-      <%= form.number_field :bpm %>
-    </div>
-  <% else %>
-    <div>
-      <%= form.label :time_signature, style: "display: block" %>
-      <%= form.text_field :time_signature, :value => '4/4' %>
+      <%= form.label :artist_id, style: "display: block" %>
+      <%= form.text_field :artist_name, class: "form-control", list: "datalistOptionsArtist", id: "artistDataList", placeholder: "Type to search", autocomplete: "off" %>
+      <datalist id="datalistOptionsArtist">
+        <% Artist.all.each do |artist| %>
+          <option value="<%= artist.name %>">
+        <% end %>
+      </datalist>
     </div>
 
-    <div>
-      <%= form.label :bpm, style: "display: block" %>
-      <%= form.number_field :bpm, :value => '120' %>
-    </div>
-  <% end %>
+    <div class="form-text" id="basic-addon4">Artists that do not already exist will be created.</div>
 
+    <div>
+      <%= form.label :genre_id, style: "display: block" %>
+      <%= form.text_field :genre_name, class: "form-control", list: "datalistOptionsGenre", id: "genreDataList", placeholder: "Type to search", autocomplete: "off" %>
+      <datalist id="datalistOptionsGenre">
+        <% Genre.all.each do |genre| %>
+          <option value="<%= genre.name %>">
+        <% end %>
+      </datalist>
+    </div>
+
+    <div class="form-text" id="basic-addon4">Genres that do not already exist will be created.</div>
+
+    <div>
+      <%= form.label :key, style: "display: block" %>
+      <%= form.text_field :key, class: "form-control" %>
+    </div>
+
+    <% if song.persisted? %>
+      <div>
+        <%= form.label :time_signature, style: "display: block" %>
+        <%= form.text_field :time_signature, class: "form-control" %>
+      </div>
+
+      <div>
+        <%= form.label :bpm, style: "display: block" %>
+        <%= form.number_field :bpm, class: "form-control" %>
+      </div>
+    <% else %>
+      <div>
+        <%= form.label :time_signature, style: "display: block" %>
+        <%= form.text_field :time_signature, :value => '4/4', class: "form-control" %>
+      </div>
+
+      <div>
+        <%= form.label :bpm, style: "display: block" %>
+        <%= form.number_field :bpm, :value => '120', class: "form-control" %>
+      </div>
+    <% end %>
+
+  </div> 
 
   <div>
-    <%= form.submit %>
+    <%= form.submit class: "btn btn-primary"%>
   </div>
 <% end %>

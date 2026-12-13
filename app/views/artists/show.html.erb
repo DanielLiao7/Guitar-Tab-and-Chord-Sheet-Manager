@@ -1,35 +1,30 @@
 <p style="color: green"><%= notice %></p>
 
+<div style="margin-bottom: 1rem;">
+  <%= link_to "Back to Songs", songs_path %>
+</div>
+
 <%= render @artist %>
 
-<div> 
-  <%= link_to "Edit this artist", edit_artist_path(@artist) %> |
-  <%= link_to "Back to artists", artists_path %>
+<h2>Songs</h2>
 
-  <%= button_to "Destroy this artist", @artist, method: :delete %>
-</div>
-
-<h1>Songs</h1>
-
-<div>
-  <%= link_to "Back to songs", songs_path %>
-</div>
-
-<div id="songs">
-  <table class="table table-striped table-hover">
-    <thead>
-      <tr>
-        <th scope="col">Title</th>
-        <th scope="col">Genre</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @artist.songs.each do |song| %>
+<div class="show-content">
+  <div id="songs">
+    <table class="table table-striped table-hover table-bordered">
+      <thead>
         <tr>
-          <td><%= link_to song.title, song %></td>
-          <td><%= link_to song.genre.name, song.genre %></td>
+          <th scope="col">Title</th>
+          <th scope="col">Genre</th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @artist.songs.each do |song| %>
+          <tr>
+            <td><%= link_to song.title, song %></td>
+            <td><%= link_to song.genre.name, song.genre %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 </div>

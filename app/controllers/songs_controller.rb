@@ -50,11 +50,14 @@ class SongsController < ApplicationController
 
   # DELETE /songs/1 or /songs/1.json
   def destroy
-    @song.destroy!
-
     respond_to do |format|
-      format.html { redirect_to songs_path, notice: "Song was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      if @song.destroy
+        format.html { redirect_to songs_path, notice: "Song was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      else
+        format.html { render :show, alert: "Song could not be deleted.", status: :unprocessable_content }
+        format.json { render json: @song.errors, status: :unprocessable_content }
+      end
     end
   end
 
