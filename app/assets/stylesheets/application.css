@@ -8,3 +8,28 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+main {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+#sheets{
+  .card {
+    width: 15rem;
+    height: 15rem;
+    overflow: hidden;
+  }
+}
+
+.form-container {
+  max-width: 40rem;
+  border: 1px solid darkgray;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+}
+.form-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}

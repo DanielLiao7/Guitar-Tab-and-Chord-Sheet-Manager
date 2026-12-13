@@ -1,40 +1,41 @@
-<div id="<%= dom_id song %>">
+<div class="form-container", id="<%= dom_id song %>">
 
-
-  <div>
-    <strong>Title:</strong>
-    <%= song.title %>
+  <div class="row gx-5 justify-content-between">
+    <div class="col-auto me-auto">
+      <h1><%= song.title %> by <%= link_to song.artist.name, song.artist, class: "text-body-secondary" %></h1>
+    </div>
+    <div class="col-auto">
+      <div class="dropdown form-actions">
+        <%= button_tag :type => "button", :class => "btn btn-secondary dropdown-toggle", :data => { :bs_toggle => "dropdown" }, :aria => { :expanded => "false" } do %>
+          <i class="bi bi-gear"></i>
+        <% end %> 
+        <ul class="dropdown-menu">
+          <li><%= link_to "Edit", edit_song_path(@song), class: "dropdown-item" %></li>
+          <li><%= button_to "Delete", song_path(@song), method: :delete, class: "dropdown-item", data: { turbo_confirm: "Are you sure? Deleting this will delete all related sheets. "} %></li>
+        </ul>
+      </div>
+    </div>
   </div>
-
-  <div>
-    <strong>Added By:</strong>
-    <%= User.find(song.user_id).username %>
+  <div class="row">
+    <div class = "col">
+      <p>Added By <%= User.find(song.user_id).username %></p>
+    </div>
   </div>
-
-  <div>
-    <strong>Artist:</strong>
-    <%= link_to song.artist.name, song.artist %>
+  <div class="row">
+    <div class = "col">
+      <p>Genre: <%= link_to song.genre.name, song.genre %></p>
+    </div>
   </div>
-
-  <div>
-    <strong>Genre:</strong>
-    <%= link_to song.genre.name, song.genre %>
+  <div class="row">
+    <div class = "col-auto">
+      <p>Key: <%= song.key %></p>
+    </div>
+    <div class = "col-auto">
+      <p>Time Signature: <%= song.time_signature %></p>
+    </div>
+    <div class = "col-auto">
+      <p>BPM: <%= song.bpm %></p>
+    </div>
   </div>
-
-  <div>
-    <strong>Key:</strong>
-    <%= song.key %>
-  </div>
-
-  <div>
-    <strong>Time signature:</strong>
-    <%= song.time_signature %>
-  </div>
-
-  <div>
-    <strong>Bpm:</strong>
-    <%= song.bpm %>
-  </div>
-
 
 </div>

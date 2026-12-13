@@ -11,7 +11,7 @@
 <h1>Songs</h1>
 
 <div id="songs">
-  <table class="table table-striped table-hover">
+  <table class="table table-striped table-hover table-bordered">
     <thead>
       <tr>
         <th scope="col">Title</th>
@@ -21,16 +21,14 @@
     </thead>
     <tbody>
       <% @songs.each do |song| %>
-        <% if song.user == current_user %>
-          <tr>
-            <td><%= link_to song.title, song %></td>
-            <td><%= song.artist.name %></td>
-            <td><%= song.genre.name %></td>
-          </tr>
-        <% end %>
+        <tr>
+          <td><%= link_to song.title, song %></td>
+          <td><%= link_to song.artist.name, song.artist %></td>
+          <td><%= link_to song.genre.name, song.genre %></td>
+        </tr>
       <% end %>
     </tbody>
   </table>
 </div>
 
-<%= link_to "New song", new_song_path %>
+<%= link_to "Add song", new_song_path, class: "btn btn-primary" %>

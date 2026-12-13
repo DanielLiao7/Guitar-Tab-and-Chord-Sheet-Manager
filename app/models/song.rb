@@ -3,7 +3,7 @@ class Song < ApplicationRecord
   belongs_to :artist
   belongs_to :genre
 
-  has_many :sheets
+  has_many :sheets, dependent: :destroy
 
   attr_accessor :artist_name
   attr_accessor :genre_name
@@ -12,11 +12,19 @@ class Song < ApplicationRecord
   before_validation :get_genre_from_name
 
   def artist_name
-    @artist_name || self.artist.name
+    if self.persisted?
+      @artist_name || self.artist.name
+    else
+      @artist_name
+    end
   end
 
   def genre_name
-    @genre_name || self.genre.name
+    if self.persisted?
+      @genre_name || self.genre.name
+    else
+      @genre_name
+    end
   end
 
   def get_artist_from_name
