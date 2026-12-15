@@ -1,13 +1,11 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Genres" %>
 
 <h1>Genres</h1>
 
-<div id="genres">
-  <table class="table table-striped table-hover">
+<div class="show-content" id="genres">
+  <table class="table table-bordered table-hover">
     <thead>
-      <tr>
+      <tr class="table-secondary">
         <th scope="col">Name</th>
       </tr>
     </thead>
@@ -21,4 +19,4 @@
   </table>
 </div>
 
-<%= link_to "New genre", new_genre_path %>
+<%= link_to "New genre", new_genre_path, class: "btn btn-primary" %>

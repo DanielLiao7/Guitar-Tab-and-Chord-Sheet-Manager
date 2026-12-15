@@ -1,8 +1,9 @@
-<p style="color: green"><%= notice %></p>
-
-<div style="margin-bottom: 1rem;">
-  <%= link_to "Back to Songs", songs_path %>
-</div>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/genres">Genres</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= @genre.name %></li>
+  </ol>
+</nav>
 
 <%= render @genre %>
 

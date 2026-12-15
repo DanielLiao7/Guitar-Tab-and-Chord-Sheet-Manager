@@ -1,8 +1,10 @@
-<p style="color: green"><%= notice %></p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/artists">Artists</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= @artist.name %></li>
+  </ol>
+</nav>
 
-<div style="margin-bottom: 1rem;">
-  <%= link_to "Back to Songs", songs_path %>
-</div>
 
 <%= render @artist %>
 
