@@ -43,3 +43,13 @@ main {
   font-weight: 600;
 }
 */
+/* Override Bootstrap's default accordion color change */
+.accordion-button:not(.collapsed) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+button.accordion-button:focus{
+  box-shadow: inherit !important;
+  outline: none !important;
+}

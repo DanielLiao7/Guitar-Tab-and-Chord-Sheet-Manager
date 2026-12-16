@@ -13,7 +13,7 @@
 <div class="show-header", id="<%= dom_id song %>">
 
   <div class="row gx-5 justify-content-between">
-    <div class="col-auto me-auto">
+    <div class="col-auto me-auto" style="overflow-wrap: break-word;">
       <h1><%= song.title %> by <%= link_to song.artist.name, song.artist, class: "simple-link" %></h1>
     </div>
     <div class="col-auto">
@@ -40,15 +40,21 @@
       </div>
     </div>
     <div class="row">
-      <div class = "col-auto">
-        <p><strong>Key:</strong> <%= song.key %></p>
-      </div>
-      <div class = "col-auto">
-        <p><strong>Time Signature:</strong> <%= song.time_signature %></p>
-      </div>
-      <div class = "col-auto">
-        <p><strong>BPM:</strong> <%= song.bpm %></p>
-      </div>
+      <% if song.key.present? %>
+        <div class = "col-auto">
+          <p><strong>Key:</strong> <%= song.key %></p>
+        </div>
+      <% end %>
+      <% if song.time_signature.present? %>
+        <div class = "col-auto">
+          <p><strong>Time Signature:</strong> <%= song.time_signature %></p>
+        </div>
+      <% end %>
+      <% if song.bpm.present? %>
+        <div class = "col-auto">
+          <p><strong>BPM:</strong> <%= song.bpm %></p>
+        </div>
+      <% end %>
     </div>
   </div>
 

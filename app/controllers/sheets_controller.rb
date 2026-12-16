@@ -54,7 +54,7 @@ class SheetsController < ApplicationController
     @sheet.destroy!
 
     respond_to do |format|
-      format.html { redirect_to sheets_path, notice: "Sheet was successfully destroyed.", status: :see_other }
+      format.html { redirect_to @sheet.song, notice: "Sheet was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end

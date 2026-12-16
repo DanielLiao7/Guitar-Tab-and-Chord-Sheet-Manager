@@ -1,14 +1,50 @@
 <div id="<%= dom_id sheet %>">
 
-
-  <div class="col">
-    <div class="card">
-      <div class="card-header"><%= sheet.sheet_type.name %></div>
-      <div class="card-body">
-        <h5 class="card-title"><%= link_to sheet.name, sheet %></h5>
-        <p class="card-text"><%= sheet.notes %></p>
+  <div class ="show-header">
+    <div class="row gx-5 justify-content-between">
+      <div class="col-auto me-auto">
+        <h1><%= sheet.name %></h1>
+      </div>
+      <div class="col-auto">
+        <div class="dropdown form-actions">
+          <%= button_tag :type => "button", :class => "btn btn-secondary dropdown-toggle", :data => { :bs_toggle => "dropdown" }, :aria => { :expanded => "false" } do %>
+            <i class="bi bi-gear"></i>
+          <% end %> 
+          <ul class="dropdown-menu">
+            <li><%= link_to "Edit", edit_sheet_path(sheet), class: "dropdown-item" %></li>
+            <li><%= button_to "Delete", sheet_path(sheet), method: :delete, class: "dropdown-item", data: { turbo_confirm: "Are you sure? "} %></li>
+          </ul>
+        </div>
       </div>
     </div>
+    <div style="margin-left: 0.5rem; margin-top: 0.5rem">
+      <div class="row">
+        <% if sheet.key.present? %>
+          <div class = "col-auto">
+            <p><strong>Key:</strong> <%= sheet.key %></p>
+          </div>
+        <% end %>
+        <% if sheet.time_signature.present? %>
+          <div class = "col-auto">
+            <p><strong>Time Signature:</strong> <%= sheet.time_signature %></p>
+          </div>
+        <% end %>
+        <% if sheet.bpm.present? %>
+          <div class = "col-auto">
+            <p><strong>BPM:</strong> <%= sheet.bpm %></p>
+          </div>
+        <% end %>
+      </div>
+      <div class="row">
+        <div style="overflow-wrap: break-word;" class = "col-auto">
+          <p><%= sheet.notes %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="show-content">
+    <div id="chords-display", style="white-space: pre-wrap; overflow-wrap: break-word;"><%= sheet.content %></div>
   </div>
 
 </div>
