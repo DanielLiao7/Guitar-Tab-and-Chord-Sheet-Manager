@@ -7,17 +7,11 @@ window.bootstrap = bootstrap
 import * as popper from '@popperjs/core'
 window.popper = popper
 
-import "bundle"
+var options = {
+  transpose: 0,
+  diagrams: true,
+  tabs: true,
+  bg: '#f6f6f6'
+};
 
-const chords_display = document.getElementById("chords-display");
-if (chords_display){
-  const chordSheet = chords_display.innerHTML.substring(1);
-
-  const parser = new ChordSheetJS.UltimateGuitarParser();
-  const song = parser.parse(chordSheet);
-
-  const formatter = new ChordSheetJS.HtmlTableFormatter();
-  const disp = formatter.format(song);
-  
-  console.log(disp);
-}
+tabsaurus(options);

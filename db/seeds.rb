@@ -50,7 +50,9 @@ Sheet.create(
   :song => Song.first,
   :capo => "No capo",
   :tuning => "Standard",
-  :content => "[Intro]
+  :content => "D/F# = 200232
+
+[Intro]
 C G D/F# Em
  
 C G Dsus4 D
