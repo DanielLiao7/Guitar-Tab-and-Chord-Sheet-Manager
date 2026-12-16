@@ -2,9 +2,25 @@
 
 <%= render @user %>
 
-<div>
-  <%= link_to "Edit this user", edit_user_path(@user) %> |
-  <%= link_to "Back to users", users_path %>
+<h2>Songs</h2>
 
-  <%= button_to "Destroy this user", @user, method: :delete %>
+<div class="show-content">
+  <div id="songs">
+    <table class="table table-striped table-hover table-bordered">
+      <thead>
+        <tr>
+          <th scope="col">Title</th>
+          <th scope="col">Genre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @user.songs.each do |song| %>
+          <tr>
+            <td><%= link_to song.title, song %></td>
+            <td><%= link_to song.genre.name, song.genre %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 </div>
