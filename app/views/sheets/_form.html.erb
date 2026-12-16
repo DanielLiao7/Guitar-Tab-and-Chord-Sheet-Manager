@@ -1,102 +1,105 @@
-<%= form_with(model: sheet, :url => sheet_form_path(sheet)) do |form| %>
-  <% if sheet.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(sheet.errors.count, "error") %> prohibited this sheet from being saved:</h2>
+<div data-controller="sheet-form">
+  <%= form_with(model: sheet, :url => sheet_form_path(sheet)) do |form| %>
+    <% if sheet.errors.any? %>
+      <div style="color: red">
+        <h2><%= pluralize(sheet.errors.count, "error") %> prohibited this sheet from being saved:</h2>
 
-      <ul>
-        <% sheet.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <div class="show-content">
-    <div class="row g-2">
-      <div class="col-md-4">
-        <%= form.label :name, style: "display: block", class: "form-label" %>
-        <% if !sheet.persisted? %>
-          <%= form.text_field :name, value: @song.title + " - Tab " + (@song.sheets.count + 1).to_s, class: "form-control"  %>
-        <% else %>
-          <%= form.text_field :name, class: "form-control" %>
-        <% end %>
+        <ul>
+          <% sheet.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
       </div>
-      <div class="col-md-4">
-        <%= form.label :sheet_type_id, style: "display: block", class: "form-label" %>
-        <%= form.collection_select :sheet_type_id, SheetType.order(:name), :id, :name, {},  { class: "form-select" } %>
-      </div>
+    <% end %>
 
+    <div class="show-content">
       <div class="row g-2">
-        <div class="accordion accordion" id="accordionExample" style="margin-top: 1rem;">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" style="accordion-active-bg: white;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                Edit Detailed Info
-              </button>
-            </h2>
-            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-              <div class="accordion-body row">
-                <div class="col-sm">
-                  <%= form.label :capo, style: "display: block", class: "form-label" %>
-                  <%= form.text_field :capo, class: "form-control" %>
-                </div>
+        <div class="col-md-4">
+          <%= form.label :name, style: "display: block", class: "form-label" %>
+          <% if !sheet.persisted? %>
+            <%= form.text_field :name, value: @song.title + " - Tab " + (@song.sheets.count + 1).to_s, class: "form-control"  %>
+          <% else %>
+            <%= form.text_field :name, class: "form-control" %>
+          <% end %>
+        </div>
+        <div class="col-md-4">
+          <%= form.label :sheet_type_id, style: "display: block", class: "form-label" %>
+          <%= form.collection_select :sheet_type_id, SheetType.order(:name), :id, :name, {},  { class: "form-select" } %>
+        </div>
 
-                <div class="col-sm">
-                  <%= form.label :tuning, style: "display: block", class: "form-label" %>
-                  <%= form.text_field :tuning, value: 'Standard', class: "form-control" %>
-                </div>
+        <div class="row g-2">
+          <div class="accordion accordion" id="accordionExample" style="margin-top: 1rem;">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" style="accordion-active-bg: white;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                  Edit Detailed Info
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body row">
+                  <div class="col-sm">
+                    <%= form.label :capo, style: "display: block", class: "form-label" %>
+                    <%= form.text_field :capo, class: "form-control" %>
+                  </div>
 
-                <div class="col-sm">
-                  <%= form.label :key, style: "display: block", class: "form-label" %>
-                  <% if !sheet.persisted? %>
-                    <%= form.text_field :key, value: @song.key , class: "form-control"%>
-                  <% else %>
-                    <%= form.text_field :key, class: "form-control" %>
-                  <% end %>
-                </div>
+                  <div class="col-sm">
+                    <%= form.label :tuning, style: "display: block", class: "form-label" %>
+                    <%= form.text_field :tuning, value: 'Standard', class: "form-control" %>
+                  </div>
 
-                <div class="col-sm">
-                  <%= form.label :time_signature, style: "display: block", class: "form-label" %>
-                  <% if !sheet.persisted? %>
-                    <%= form.text_field :time_signature, value: @song.time_signature, class: "form-control" %>
-                  <% else %>
-                    <%= form.text_field :time_signature, class: "form-control" %>
-                  <% end %>
-                </div>
+                  <div class="col-sm">
+                    <%= form.label :key, style: "display: block", class: "form-label" %>
+                    <% if !sheet.persisted? %>
+                      <%= form.text_field :key, value: @song.key , class: "form-control"%>
+                    <% else %>
+                      <%= form.text_field :key, class: "form-control" %>
+                    <% end %>
+                  </div>
 
-                <div class ="col-sm">
-                  <%= form.label :bpm, style: "display: block", class: "form-label" %>
-                  <% if !sheet.persisted? %>
-                    <%= form.number_field :bpm, value: @song.bpm, class: "form-control" %>
-                  <% else %>
-                    <%= form.number_field :bpm, class: "form-control" %>
-                  <% end %>
+                  <div class="col-sm">
+                    <%= form.label :time_signature, style: "display: block", class: "form-label" %>
+                    <% if !sheet.persisted? %>
+                      <%= form.text_field :time_signature, value: @song.time_signature, class: "form-control" %>
+                    <% else %>
+                      <%= form.text_field :time_signature, class: "form-control" %>
+                    <% end %>
+                  </div>
+
+                  <div class ="col-sm">
+                    <%= form.label :bpm, style: "display: block", class: "form-label" %>
+                    <% if !sheet.persisted? %>
+                      <%= form.number_field :bpm, value: @song.bpm, class: "form-control" %>
+                    <% else %>
+                      <%= form.number_field :bpm, class: "form-control" %>
+                    <% end %>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-      </div>
 
-      <hr style="margin-top: 2rem; margin-bottom: 0rem"></hr>
+          <hr style="margin-top: 2rem; margin-bottom: 0rem"></hr>
 
-      <div>
-        <%= form.label :notes, style: "display: block", class: "form-label" %>
-        <%= form.text_field :notes, class: "form-control" %>
-      </div>
+          <div>
+            <%= form.label :notes, style: "display: block", class: "form-label" %>
+            <%= form.text_field :notes, class: "form-control" %>
+          </div>
 
-      <div>
-        <%= form.label :content, style: "display: block", class: "form-label" %>
-        <%= form.textarea :content, class: "form-control", rows:"20" %>
+          <div>
+            <%= form.label :content, style: "display: block", class: "form-label" %>
+            <%= form.textarea :content, class: "form-control", rows:"20" %>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div>
-    <%= form.submit class: "btn btn-primary"%>
-    <% if sheet.persisted? %>
-      <%= link_to "Cancel", sheet, class: "btn btn-danger" %>
-    <% else %>
-      <%= link_to "Cancel", @song, class: "btn btn-danger" %>
-    <% end %>     
-  </div>
-<% end %>
+    <div>
+      <%= form.submit class: "btn btn-primary"%>
+      <% if sheet.persisted? %>
+        <%= link_to "Cancel", sheet, class: "btn btn-danger" %>
+      <% else %>
+        <%= link_to "Cancel", @song, class: "btn btn-danger" %>
+      <% end %>     
+    </div>
+  <% end %>
+</div>

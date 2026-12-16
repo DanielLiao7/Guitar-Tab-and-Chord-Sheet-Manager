@@ -7,11 +7,3 @@ window.bootstrap = bootstrap
 import * as popper from '@popperjs/core'
 window.popper = popper
 
-var options = {
-  transpose: 0,
-  diagrams: true,
-  tabs: true,
-  bg: '#f6f6f6'
-};
-
-tabsaurus(options);
