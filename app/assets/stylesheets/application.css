@@ -53,3 +53,7 @@ button.accordion-button:focus{
   box-shadow: inherit !important;
   outline: none !important;
 }
+/* For devise errors: */
+#error_explanation{
+  color: red;
+}

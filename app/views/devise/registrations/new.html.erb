@@ -1,0 +1,36 @@
+<h2>Sign up</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="show-header">
+    <div class="field">
+      <p><%= f.label :username, class:"form-label" %></p>
+      <p><%= f.text_field :username, autofocus: true, autocomplete: "username", class:"form-control" %></p>
+    </div>
+
+    <div class="field">
+      <p><%= f.label :email, class:"form-label" %></p>
+      <p><%= f.email_field :email, autofocus: true, autocomplete: "email", class:"form-control" %></p>
+    </div>
+
+    <div class="field">
+      <p><%= f.label :password, class:"form-label" %></p>
+      <% if @minimum_password_length %>
+        <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <% end %>
+      <p><%= f.password_field :password, autocomplete: "new-password", class:"form-control" %></p>
+    </div>
+
+    <div class="field">
+      <p><%= f.label :password_confirmation, class:"form-label" %></p>
+      <p><%= f.password_field :password_confirmation, autocomplete: "new-password", class:"form-control" %></p>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Sign up", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>
+
+<%= render "devise/shared/links"%>
