@@ -97,43 +97,49 @@
                   <div class="col-sm">
                     <button id="stave-button" type="button" class="btn btn-secondary">New Stave</button>
                   </div>
-
                   <div class="col-sm">
-                    <%= form.label :tuning, style: "display: block", class: "form-label" %>
-                    <%= form.text_field :tuning, value: 'Standard', class: "form-control" %>
-                  </div>
-
-                  <div class="col-sm">
-                    <%= form.label :key, style: "display: block", class: "form-label" %>
-                    <% if !sheet.persisted? %>
-                      <%= form.text_field :key, value: @song.key , class: "form-control"%>
-                    <% else %>
-                      <%= form.text_field :key, class: "form-control" %>
-                    <% end %>
-                  </div>
-
-                  <div class="col-sm">
-                    <%= form.label :time_signature, style: "display: block", class: "form-label" %>
-                    <% if !sheet.persisted? %>
-                      <%= form.text_field :time_signature, value: @song.time_signature, class: "form-control" %>
-                    <% else %>
-                      <%= form.text_field :time_signature, class: "form-control" %>
-                    <% end %>
-                  </div>
-
-                  <div class ="col-sm">
-                    <%= form.label :bpm, style: "display: block", class: "form-label" %>
-                    <% if !sheet.persisted? %>
-                      <%= form.number_field :bpm, value: @song.bpm, class: "form-control" %>
-                    <% else %>
-                      <%= form.number_field :bpm, class: "form-control" %>
-                    <% end %>
+                    Work In Progress...
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
+          <p class="d-inline-flex gap-1">
+            <a class="btn btn-primary" data-bs-toggle="collapse" href="#multiCollapseExample1" role="button" aria-expanded="false" aria-controls="multiCollapseExample1">Important Info for Chords and Tabs</a>
+            <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2" aria-expanded="false" aria-controls="multiCollapseExample2">Notation Key</button>
+          </p>
+          <div class="row">
+            <div class="col">
+              <div class="collapse multi-collapse" id="multiCollapseExample1">
+                <pre class="card card-body">
+  Chords:
+   - Chords must have text or a line with a space under them in order to work with transpostion
+   - For unique fingerings, add them at the top of the sheet like the following: D/F# 200232
+  Tabs:
+   - Staves must have a number inside to render
+   - Staves must begin with a hypen("-") after the bar |
+   - Lyrics must have a line gap between it and a stave
+                </pre>
+              </div>
+            </div>
+            <div class="col">
+              <div class="collapse multi-collapse" id="multiCollapseExample2">
+                <pre class="card card-body">
+h - hammer on 
+p - pull off 
+b - bend string up
+r - release bend
+/ - slide up
+\ - slide down
+~ - vibrato 
+x - muted note
+
+Write section headers in between []'s
+                </pre>
+              </div>
+            </div>
+          </div>
 
 
           <div>
