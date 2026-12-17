@@ -57,3 +57,7 @@ button.accordion-button:focus{
 #error_explanation{
   color: red;
 }
+#sheet-content{
+  font-family: courier;
+  font-size: 14px;
+}

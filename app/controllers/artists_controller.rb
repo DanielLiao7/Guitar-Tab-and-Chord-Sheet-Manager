@@ -54,7 +54,7 @@ class ArtistsController < ApplicationController
         format.html { redirect_to artists_path, notice: "Artist was successfully destroyed.", status: :see_other }
         format.json { head :no_content }
       else
-        format.html { render :show, alert: "Artist could not be deleted.", status: :unprocessable_content }
+        format.html { render :show, alert: "Artist could not be deleted." }
         format.json { render json: @artist.errors, status: :unprocessable_content }
       end
     end

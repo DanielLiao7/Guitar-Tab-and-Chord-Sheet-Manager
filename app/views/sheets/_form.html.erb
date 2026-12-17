@@ -27,6 +27,11 @@
           <%= form.collection_select :sheet_type_id, SheetType.order(:name), :id, :name, {},  { class: "form-select" } %>
         </div>
 
+        <div>
+          <%= form.label :notes, style: "display: block", class: "form-label" %>
+          <%= form.text_field :notes, class: "form-control" %>
+        </div>
+
         <div class="row g-2">
           <div class="accordion accordion" id="accordionExample" style="margin-top: 1rem;">
             <div class="accordion-item">
@@ -80,14 +85,60 @@
 
           <hr style="margin-top: 2rem; margin-bottom: 0rem"></hr>
 
-          <div>
-            <%= form.label :notes, style: "display: block", class: "form-label" %>
-            <%= form.text_field :notes, class: "form-control" %>
+          <div class="accordion accordion" id="accordionTabs" style="margin-top: 1rem;">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" style="accordion-active-bg: white;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  Tab Editing Controls
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionTabs">
+                <div class="accordion-body row">
+                  <div class="col-sm">
+                    <button id="stave-button" type="button" class="btn btn-secondary">New Stave</button>
+                  </div>
+
+                  <div class="col-sm">
+                    <%= form.label :tuning, style: "display: block", class: "form-label" %>
+                    <%= form.text_field :tuning, value: 'Standard', class: "form-control" %>
+                  </div>
+
+                  <div class="col-sm">
+                    <%= form.label :key, style: "display: block", class: "form-label" %>
+                    <% if !sheet.persisted? %>
+                      <%= form.text_field :key, value: @song.key , class: "form-control"%>
+                    <% else %>
+                      <%= form.text_field :key, class: "form-control" %>
+                    <% end %>
+                  </div>
+
+                  <div class="col-sm">
+                    <%= form.label :time_signature, style: "display: block", class: "form-label" %>
+                    <% if !sheet.persisted? %>
+                      <%= form.text_field :time_signature, value: @song.time_signature, class: "form-control" %>
+                    <% else %>
+                      <%= form.text_field :time_signature, class: "form-control" %>
+                    <% end %>
+                  </div>
+
+                  <div class ="col-sm">
+                    <%= form.label :bpm, style: "display: block", class: "form-label" %>
+                    <% if !sheet.persisted? %>
+                      <%= form.number_field :bpm, value: @song.bpm, class: "form-control" %>
+                    <% else %>
+                      <%= form.number_field :bpm, class: "form-control" %>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
+
 
           <div>
             <%= form.label :content, style: "display: block", class: "form-label" %>
-            <%= form.textarea :content, class: "form-control", rows:"20" %>
+            <%= form.textarea :content, class: "form-control", id: "sheet-content", rows:"20" %>
           </div>
         </div>
       </div>

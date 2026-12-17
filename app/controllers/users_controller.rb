@@ -54,7 +54,7 @@ class UsersController < ApplicationController
         format.html { redirect_to users_path, notice: "User was successfully destroyed.", status: :see_other }
         format.json { head :no_content }
       else
-        format.html { redirect_to "/users/edit", alert: "User could not be deleted.", status: :unprocessable_content }
+        format.html { redirect_to "/users/edit", alert: "User could not be deleted." }
         format.json { render json: @user.errors, status: :unprocessable_content }
       end
     end

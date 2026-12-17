@@ -72,5 +72,10 @@
 
   <div>
     <%= form.submit class: "btn btn-primary"%>
+    <% if song.persisted? %>
+      <%= link_to "Cancel", song, class: "btn btn-danger" %>
+    <% else %>
+      <%= link_to "Cancel", songs_path, class: "btn btn-danger" %>
+    <% end %>     
   </div>
 <% end %>
